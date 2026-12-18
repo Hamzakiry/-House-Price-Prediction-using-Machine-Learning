@@ -1,139 +1,39 @@
-# 🏡 House Price Prediction using Machine Learning
+# House Price Prediction using Machine Learning
 
-## 📌 Project Overview
+Academic project by Hamza Kiry (2025), with reproducibility and interface improvements added in December 2026. The original notebook is retained as historical exploratory work.
 
-This project aims to predict house prices using machine learning techniques.
-The model is trained on housing data to learn relationships between property features (such as area, number of rooms, and location) and the final house price.
+## Current data availability
+The original notebook refers to `house.csv` and later `data.csv`, but neither file is included in the repository. The dataset source, licence and currency still need to be documented from the original copy. No replacement dataset or new real-world performance is fabricated. Historical notebook outputs are not validated results of the new workflow.
 
-The objective is to build a predictive model capable of estimating house prices accurately based on input features.
+## Improvements
+- Explicit feature whitelist, schema validation and counts of excluded rows.
+- Positive-price target population; no repeated trimming of the most expensive properties.
+- Split before fitted preprocessing. Median imputation, scaling and location encoding live inside scikit-learn pipelines, including cross-validation.
+- Address-grouped split when complete street identifiers are present, preventing the same address from appearing on both sides of the split. Addresses are not predictors.
+- Linear regression, Ridge and random forest compared using three-fold training validation MAE. One selected model evaluated on the reserved test set, alongside a median-price baseline.
+- MAE, RMSE, R², observed/predicted and residual charts.
+- Streamlit interface: CSV input, comparison, diagnostics, report download and educational prediction.
 
-This project demonstrates the use of data preprocessing, exploratory data analysis, and regression models in a real-world dataset.
+## Run locally
+Install dependencies with `python -m pip install -r requirements.txt`.
+Start with `python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8782`.
+Import your authorised original CSV in the local interface. Column `price` is required; recognised numerical features include `sqft_living`, `bedrooms`, `bathrooms`, `floors` and the other original notebook features. Optional `city` and `statezip` support location encoding. Surface units are square feet; confirm the price currency from the original source. At least 50 valid rows are required.
 
----
+Command-line training: `python housing.py --data path/to/house.csv --output reports/run`.
+The report contains the data fingerprint, split strategy, validation scores and test metrics. Do not commit private transaction data.
 
-## 🚀 Features
+## Verification
+`python -m unittest discover -s tests -v` uses explicitly synthetic fixtures to check validation, training, missing values and an unseen city. Synthetic test scores are not project performance claims.
 
-* Data cleaning and preprocessing
-* Exploratory Data Analysis (EDA)
-* Feature selection
-* Training multiple regression models
-* Model evaluation using performance metrics
-* Visualization of data and predictions
+## Limitations
+Historical educational data cannot establish current market values. Random splits do not measure future-period forecasting. Without complete property identifiers, duplicate-property leakage cannot be ruled out. There is no certified valuation or deployment claim. The source dataset is required before comparing real results.
 
----
+## Screenshots of the actual interface
+These captures show the application before data import. They contain no synthetic model results and were captured from the running application in December 2026.
 
-## 🛠️ Technologies Used
+![House Price Prediction desktop interface before importing data](docs/screenshots/interface-1440.png)
 
-* Python
-* Pandas
-* NumPy
-* Scikit-learn
-* Matplotlib
+[View the mobile screenshot](docs/screenshots/interface-390.png)
 
----
-
-## 📂 Project Structure
-
-```
-house-price-prediction
-│
-├── data
-│   └── housing.csv
-│
-├── notebooks
-│   └── house_price_prediction.ipynb
-│
-├── models
-│
-├── images
-│
-├── requirements.txt
-│
-└── README.md
-```
-
----
-
-## 📊 Machine Learning Models
-
-The following regression models were implemented and compared:
-
-* Linear Regression
-* Ridge Regression
-* Lasso Regression
-
-These models were evaluated to determine the best performer for predicting house prices.
-
----
-
-## ⚙️ Installation
-
-### 1️⃣ Clone the repository
-
-```
-git clone https://github.com/Hamzakiry/-House-Price-Prediction-using-Machine-Learning.git
-cd house-price-prediction
-```
-
-### 2️⃣ Install dependencies
-
-```
-pip install -r requirements.txt
-```
-
-### 3️⃣ Run the notebook
-
-```
-jupyter notebook
-```
-
-Then open:
-
-```
-house_price_prediction.ipynb
-```
-
----
-
-## 📈 Model Evaluation
-
-The performance of the models was evaluated using:
-
-* R² Score
-* Mean Squared Error (MSE)
-* Root Mean Squared Error (RMSE)
-
-These metrics help measure the accuracy of the predictions.
-
----
-
-## 🎯 Learning Objectives
-
-This project demonstrates practical skills in:
-
-* Data preprocessing
-* Machine learning model training
-* Regression analysis
-* Data visualization
-* Model evaluation
-
----
-
-## 📚 Dataset
-
-The dataset contains information about houses including:
-
-* Area
-* Number of bedrooms
-* Number of bathrooms
-* Floors
-* Price
-
----
-
-## 👨‍💻 Author
-
-Hamza Kiry
-AI & Big Data Student
-
-GitHub: https://github.com/Hamzakiry
+## Methodology and checks
+See [the methodology review](docs/METHODOLOGY.md) for the corrections to the original experiment. GitHub Actions runs the Python checks. The complete upload, comparison and estimation workflow was also checked locally with an explicitly synthetic technical fixture; its scores are not published as model performance.
